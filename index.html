@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Birthday Countdown & Live Age Counter for Malak — Born July 9, 2007." />
+  <meta name="theme-color" content="#100a14" />
+  <title>Malak's Birthday Countdown ✨ | July 9</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f7b2c4'/%3E%3Cstop offset='100%25' stop-color='%23f2cf94'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23120b18'/%3E%3Cpath d='M32 10l4.5 14.5L51 29l-14.5 4.5L32 48l-4.5-14.5L13 29l14.5-4.5z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="stars-layer" id="starsLayer"></div>
+  </div>
+
+  <!-- Confetti & Sparkle Canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Utility Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-pill">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>09 · 07 · 2007</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn" id="celebrateBtn" title="Trigger celebration confetti">
+          <span class="btn-icon" aria-hidden="true">✨</span>
+          <span>Celebrate</span>
+        </button>
+        <button type="button" class="pill-btn" id="previewToggleBtn" aria-pressed="false" title="Preview how the site looks on July 9">
+          <span class="btn-icon" aria-hidden="true">🎂</span>
+          <span id="previewBtnLabel">Preview Day</span>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle light and dark theme" title="Switch theme">
+          <span id="themeIcon" aria-hidden="true">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <p class="eyebrow" id="heroEyebrow">Counting Every Moment Until</p>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="name-highlight">Malak</span>'s Birthday
+      </h1>
+      <p class="hero-subtitle" id="heroSubtitle">
+        Turning <strong id="turningAge">--</strong> on <strong id="nextBirthdayDate">July 9, ----</strong>
+      </p>
+
+      <!-- Countdown Panel (hidden when Birthday Mode is active) -->
+      <div class="countdown-wrapper" id="countdownSection">
+        <div class="countdown-grid" role="timer" aria-live="polite" aria-label="Countdown to Malak's birthday">
+          <article class="time-card">
+            <div class="time-value" id="cdDays">000</div>
+            <div class="time-label">Days</div>
+          </article>
+          <article class="time-card">
+            <div class="time-value" id="cdHours">00</div>
+            <div class="time-label">Hours</div>
+          </article>
+          <article class="time-card">
+            <div class="time-value" id="cdMinutes">00</div>
+            <div class="time-label">Minutes</div>
+          </article>
+          <article class="time-card time-card-accent">
+            <div class="time-value" id="cdSeconds">00</div>
+            <div class="time-label">Seconds</div>
+          </article>
+        </div>
+
+        <!-- Year Progress Bar -->
+        <div class="progress-card glass-panel">
+          <div class="progress-header">
+            <span class="progress-title">Journey to July 9</span>
+            <span class="progress-percent" id="yearProgressPercent">0.00%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="yearProgressBar">
+            <div class="progress-fill" id="yearProgressFill"></div>
+          </div>
+          <div class="progress-dates">
+            <span id="prevBirthdayLabel">Jul 9, ----</span>
+            <span id="nextBirthdayLabel">Jul 9, ----</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Birthday Celebration Panel (shown on July 9 or in Preview Mode) -->
+      <div class="celebration-panel glass-panel hidden" id="celebrationSection" aria-live="assertive">
+        <div class="celebration-badge" id="celebrationAgeBadge">Happy Birthday!</div>
+        <h2 class="celebration-heading">Happy Birthday, Malak!</h2>
+        <p class="celebration-message">
+          May this new chapter bring endless joy, bright dreams, laughter, and every beautiful thing your heart wishes for.
+        </p>
+
+        <!-- Interactive Birthday Cake -->
+        <div class="cake-stage">
+          <div class="cake" id="birthdayCake" aria-label="Interactive birthday cake with three candles">
+            <div class="candles">
+              <button type="button" class="candle" data-candle="1" aria-label="Blow out candle 1">
+                <span class="flame"></span>
+                <span class="wick"></span>
+              </button>
+              <button type="button" class="candle" data-candle="2" aria-label="Blow out candle 2">
+                <span class="flame"></span>
+                <span class="wick"></span>
+              </button>
+              <button type="button" class="candle" data-candle="3" aria-label="Blow out candle 3">
+                <span class="flame"></span>
+                <span class="wick"></span>
+              </button>
+            </div>
+            <div class="cake-top-tier">
+              <div class="icing-drips"></div>
+            </div>
+            <div class="cake-bottom-tier">
+              <div class="cake-ribbon"></div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+          <p class="cake-hint" id="cakeHint">Tap the flames to make a wish ✨</p>
+          <button type="button" class="pill-btn relight-btn hidden" id="relightCandlesBtn">
+            Relight Candles 🔥
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Life / Age Counter Section -->
+    <section class="section" aria-labelledby="ageCounterTitle">
+      <div class="section-header">
+        <span class="section-kicker">Since July 9, 2007</span>
+        <h2 class="section-title" id="ageCounterTitle">Malak's Time Shining in the World</h2>
+      </div>
+
+      <div class="age-counter-card glass-panel">
+        <div class="age-grid" aria-live="off">
+          <div class="age-unit">
+            <span class="age-num" id="ageYears">0</span>
+            <span class="age-lbl">Years</span>
+          </div>
+          <div class="age-unit">
+            <span class="age-num" id="ageMonths">0</span>
+            <span class="age-lbl">Months</span>
+          </div>
+          <div class="age-unit">
+            <span class="age-num" id="ageDays">0</span>
+            <span class="age-lbl">Days</span>
+          </div>
+          <div class="age-unit">
+            <span class="age-num" id="ageHours">00</span>
+            <span class="age-lbl">Hours</span>
+          </div>
+          <div class="age-unit">
+            <span class="age-num" id="ageMinutes">00</span>
+            <span class="age-lbl">Minutes</span>
+          </div>
+          <div class="age-unit">
+            <span class="age-num" id="ageSeconds">00</span>
+            <span class="age-lbl">Seconds</span>
+          </div>
+        </div>
+
+        <div class="milestones-divider" aria-hidden="true"></div>
+
+        <div class="totals-grid">
+          <div class="total-stat">
+            <span class="total-value" id="totalDaysLived">0</span>
+            <span class="total-label">Total Days</span>
+          </div>
+          <div class="total-stat">
+            <span class="total-value" id="totalHoursLived">0</span>
+            <span class="total-label">Total Hours</span>
+          </div>
+          <div class="total-stat">
+            <span class="total-value" id="totalMinutesLived">0</span>
+            <span class="total-label">Total Minutes</span>
+          </div>
+          <div class="total-stat">
+            <span class="total-value" id="totalHeartbeats">0</span>
+            <span class="total-label">Est. Heartbeats</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Profile Facts -->
+    <section class="section" aria-labelledby="factsTitle">
+      <div class="section-header">
+        <span class="section-kicker">Born on a Summer Day</span>
+        <h2 class="section-title" id="factsTitle">July 9, 2007 Highlights</h2>
+      </div>
+
+      <div class="facts-grid">
+        <article class="fact-card glass-panel">
+          <div class="fact-icon" aria-hidden="true">📅</div>
+          <h3 class="fact-label">Day of Birth</h3>
+          <p class="fact-value">Monday</p>
+          <p class="fact-desc">July 9, 2007</p>
+        </article>
+        <article class="fact-card glass-panel">
+          <div class="fact-icon" aria-hidden="true">♋</div>
+          <h3 class="fact-label">Zodiac Sign</h3>
+          <p class="fact-value">Cancer</p>
+          <p class="fact-desc">Warm, creative &amp; loyal</p>
+        </article>
+        <article class="fact-card glass-panel">
+          <div class="fact-icon" aria-hidden="true">💎</div>
+          <h3 class="fact-label">Birthstone</h3>
+          <p class="fact-value">Ruby</p>
+          <p class="fact-desc">Symbol of love &amp; light</p>
+        </article>
+        <article class="fact-card glass-panel">
+          <div class="fact-icon" aria-hidden="true">🌸</div>
+          <h3 class="fact-label">Birth Flower</h3>
+          <p class="fact-value">Larkspur &amp; Water Lily</p>
+          <p class="fact-desc">Grace &amp; positivity</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Birthday Wishes Wall -->
+    <section class="section" aria-labelledby="wishesTitle">
+      <div class="section-header">
+        <span class="section-kicker">Leave a Little Magic</span>
+        <h2 class="section-title" id="wishesTitle">Birthday Wishes for Malak</h2>
+      </div>
+
+      <div class="wishes-layout">
+        <form class="wish-form glass-panel" id="wishForm" autocomplete="off">
+          <div class="form-row">
+            <label for="wishAuthor" class="form-label">Your Name</label>
+            <input
+              type="text"
+              id="wishAuthor"
+              class="form-input"
+              placeholder=""
+              maxlength="40"
+              required
+            />
+          </div>
+          <div class="form-row">
+            <label for="wishMessage" class="form-label">Your Birthday Wish</label>
+            <textarea
+              id="wishMessage"
+              class="form-input form-textarea"
+              placeholder="Write something sweet for Malak..."
+              rows="3"
+              maxlength="240"
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="primary-btn">
+            <span>Add Wish to Wall</span>
+            <span aria-hidden="true">💫</span>
+          </button>
+        </form>
+
+        <div class="wishes-list" id="wishesList" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with love for <strong>Malak</strong> · July 9, 2007</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
